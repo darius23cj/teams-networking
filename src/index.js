@@ -34,17 +34,18 @@ function createTable() {
 function inputData() {
   console.table(teams);
 
-  teams.map(team => {
-    console.info(team.group);
+  const r = teams.map(team => {
     const row = `<tr>
       <td>${team.group}</td>
       <td>${team.members}</td>
       <td>${team.name}</td>
       <td>${team.url}</td>
     </tr>`;
-    document.querySelector("tbody").innerHTML += row;
     return row;
   });
+  console.info(r);
+
+  document.querySelector("tbody").innerHTML = r.join("");
 }
 
 createTable();
